@@ -81,7 +81,7 @@ body.jg .ly{bottom:34%;height:36%}.row{margin:30px 0 8px!important}
 body[data-r=sombra]{--a:#6b2bd9;--b:#c0244d;--c:#ff7a9a;--n:#12081f}
 #app{overflow:auto}
 .pth{position:relative;flex:1;min-height:400px}.pth svg{position:absolute;inset:0;width:100%;height:100%}
-.pth path{fill:none;stroke:rgba(255,255,255,.75);stroke-width:6;stroke-dasharray:2 12;stroke-linecap:round}
+.pth .xx path{fill:none;stroke:rgba(255,255,255,.75);stroke-width:6;stroke-dasharray:2 12;stroke-linecap:round}
 .nd{position:absolute;transform:translate(-50%,-50%);width:96px;border:0;background:none;font:inherit;color:#fff;text-align:center;cursor:pointer;text-shadow:0 2px 6px #000}
 .nd img{width:84px;height:84px;object-fit:contain;background:rgba(244,247,255,.92);border-radius:50%;border:5px solid var(--k);padding:4px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
 .nd b{display:block;font-size:.8rem}.nd small{display:block}.nd.lk img{filter:grayscale(1) brightness(.6)}.nd.cu img{animation:pul 1.6s infinite}
@@ -106,6 +106,7 @@ body[data-r=sombra] #cr:not(.ok):not(.no) img{animation:vS 3s ease-in-out infini
 .bs2{background:#2a1050;color:#ffd6f5;border:2px solid #c0244d}.bh{background:#eef0ff;border:2px solid var(--a)}
 .nd[data-k=sombra] img{object-fit:cover;object-position:50% 18%;padding:0}
 body[data-r=sombra] #cr>img{border-radius:24px}
+.pth{border-radius:22px;overflow:hidden;box-shadow:0 0 0 3px rgba(143,220,255,.55),0 10px 30px rgba(0,0,0,.45);min-height:460px}
 </style></head><body data-r="nebula">
 <video id="cam" playsinline muted autoplay></video><div id="sc" aria-hidden="true"></div><main id="app"></main><div id="m"></div>
 <noscript>Activá JavaScript para jugar.</noscript>
@@ -217,8 +218,8 @@ function esc(k){document.body.dataset.r=k;document.body.classList.remove("jg");i
 function reiniciar(){mod('<h2>¿Empezar de nuevo?</h2><p>Se borran tus insignias, estrellas y el nombre del certificado.</p><button class="btn" id="si">Sí, reiniciar todo</button><button class="btn sc" id="no">Cancelar</button>');
  document.getElementById("si").onclick=function(){S={n:"",p:{},h:50,m:S.m,x:S.x};sv();cerrar();splash()};document.getElementById("no").onclick=cerrar}
 function home(){esc("nebula");stp();if(S.m&&!mt){au();mus()}
- var pos=[[24,80],[70,58],[26,36],[68,13]];
- app.innerHTML='<h1>MUNDARIA</h1><p class="sub">Camino de reinos · Insignias '+cnt()+'/3 · '+tot()+' pts</p><nav class="nav" aria-label="Menú"><button id="n1" aria-label="Inicio">🏠</button><button id="n2" aria-label="Ayuda">ℹ️</button><button id="n3" aria-label="Música">'+(S.m?"🎵":"🔇")+'</button><button id="n5" aria-label="Efectos">'+(S.x?"🔊":"🔈")+'</button><button id="n6" aria-label="Tabla de puntajes">🏅</button><button id="n4" aria-label="Reiniciar">🔄</button></nav><div class="pth"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M24 80C60 80 90 74 70 58 50 42 10 52 26 36 42 22 80 30 68 13" vector-effect="non-scaling-stroke"/></svg>'+J.map(function(k,i){var r=R[k],lk=(i>0&&!S.p[J[i-1]])||(k=="sombra"&&cnt()<3),cu=!lk&&!S.p[k];return '<button class="nd'+(lk?" lk":"")+(cu?" cu":"")+'" data-k="'+k+'" data-l="'+(lk?1:0)+'" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%;--k:'+r.k+'"><img src="'+IMG[k]+'" alt="'+r.n+'"><b>'+(lk?"🔒 ":"")+r.n+'</b><small>'+(S.p[k]?"⭐".repeat(S.p[k]):"☆☆☆")+'</small></button>'}).join("")+'</div>'+(S.p.sombra?'<button class="btn" id="fin">🏆 Mi certificado</button>':'')+'<button class="btn sc" id="ar2">📷 Probar la cámara</button>';
+ var pos=[[24,82],[70,60],[26,40],[66,22]];
+ app.innerHTML='<h1>MUNDARIA</h1><p class="sub">Camino de reinos · Insignias '+cnt()+'/3 · '+tot()+' pts</p><nav class="nav" aria-label="Menú"><button id="n1" aria-label="Inicio">🏠</button><button id="n2" aria-label="Ayuda">ℹ️</button><button id="n3" aria-label="Música">'+(S.m?"🎵":"🔇")+'</button><button id="n5" aria-label="Efectos">'+(S.x?"🔊":"🔈")+'</button><button id="n6" aria-label="Tabla de puntajes">🏅</button><button id="n4" aria-label="Reiniciar">🔄</button></nav><div class="pth">'+mapa()+''+J.map(function(k,i){var r=R[k],lk=(i>0&&!S.p[J[i-1]])||(k=="sombra"&&cnt()<3),cu=!lk&&!S.p[k];return '<button class="nd'+(lk?" lk":"")+(cu?" cu":"")+'" data-k="'+k+'" data-l="'+(lk?1:0)+'" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%;--k:'+r.k+'"><img src="'+IMG[k]+'" alt="'+r.n+'"><b>'+(lk?"🔒 ":"")+r.n+'</b><small>'+(S.p[k]?"⭐".repeat(S.p[k]):"☆☆☆")+'</small></button>'}).join("")+'</div>'+(S.p.sombra?'<button class="btn" id="fin">🏆 Mi certificado</button>':'')+'<button class="btn sc" id="ar2">📷 Probar la cámara</button>';
  app.querySelectorAll(".nd").forEach(function(b){b.onclick=function(){if(b.dataset.l=="1"){mod('<h2>Camino bloqueado</h2><p>Completá el reino anterior para abrir este camino.</p><button class="btn" id="ok">Entendido</button>');document.getElementById("ok").onclick=cerrar}else play(b.dataset.k)}});
  document.getElementById("n1").onclick=splash;document.getElementById("n2").onclick=ayuda;
  document.getElementById("n3").onclick=function(){S.m=S.m?0:1;sv();if(S.m){au();mus()}else{clearInterval(mt);mt=null}home()};
@@ -311,5 +312,20 @@ function escena(){var v=[["s","Sombra Digital","¡Ja, ja, ja! Cada dato que rega
   document.getElementById("cd").innerHTML='<div class="bub '+(x[0]=="s"?"bs2":"bh")+'"><b>'+x[1]+'</b><p>'+x[2]+'</p></div><button class="btn" id="sg">'+(ult?"¡A luchar! ⚔️":"Siguiente ▶")+'</button>';
   document.getElementById("sg").onclick=function(){if(ult){document.getElementById("cr").innerHTML='<img src="'+IMG.sombra+'" alt="Sombra Digital">';next()}else{i++;paso()}}}
  paso()}
+
+/* ===== v7: mapa ilustrado ===== */
+function mapa(){var i,x,h,s='<svg viewBox="0 0 360 520" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="cel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0830"/><stop offset=".55" stop-color="#3b2a9c"/><stop offset="1" stop-color="#6b5cff"/></linearGradient><radialGradient id="lu"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#cfe6ff"/><stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/></radialGradient><radialGradient id="gl"><stop offset="0" stop-color="#b24dff" stop-opacity=".85"/><stop offset="1" stop-color="#b24dff" stop-opacity="0"/></radialGradient></defs><rect width="360" height="520" fill="url(#cel)"/>';
+ for(i=0;i<40;i++)s+='<circle cx="'+(i*97%360)+'" cy="'+(i*53%240)+'" r="'+(.6+i%3*.5)+'" fill="#fff" opacity="'+(.4+i%4*.15)+'"/>';
+ s+='<circle cx="62" cy="70" r="62" fill="url(#lu)" opacity=".5"/><circle cx="62" cy="70" r="30" fill="#f4f7ff"/><circle cx="52" cy="62" r="6" fill="#d6dcf0"/><circle cx="73" cy="80" r="8" fill="#d6dcf0"/>';
+ s+='<polygon points="0,320 60,180 95,240 130,200 195,320" fill="#2b2a7a"/><polygon points="60,180 47,207 60,199 73,209" fill="#fff"/><polygon points="130,200 119,220 130,213 141,222" fill="#e8f0ff"/>';
+ s+='<circle cx="250" cy="90" r="120" fill="url(#gl)"/><g fill="#1a1244"><rect x="200" y="75" width="100" height="65"/><rect x="190" y="45" width="22" height="95"/><polygon points="188,45 201,12 214,45"/><rect x="288" y="45" width="22" height="95"/><polygon points="286,45 299,12 312,45"/><rect x="238" y="30" width="24" height="110"/><polygon points="236,30 250,-8 264,30"/></g><g fill="#ffd25e"><rect x="197" y="70" width="5" height="8"/><rect x="297" y="70" width="5" height="8"/><rect x="247" y="52" width="6" height="9"/><rect x="247" y="76" width="6" height="9"/><rect x="215" y="95" width="5" height="8"/><rect x="280" y="95" width="5" height="8"/></g>';
+ s+='<path d="M0 340 Q90 290 180 330 T360 310 V520 H0Z" fill="#2a1f78"/><ellipse cx="275" cy="395" rx="80" ry="20" fill="#3a7bff" opacity=".55"/><path d="M0 410 Q100 360 200 410 T360 390 V520 H0Z" fill="#1c2a6b"/>';
+ for(i=0;i<14;i++){x=i*27+8;h=38+i*37%26;s+='<polygon points="'+x+',455 '+(x+14)+','+(455-h)+' '+(x+28)+',455" fill="#16205c"/>'}
+ s+='<path d="M0 470 Q120 430 240 470 T360 455 V520 H0Z" fill="#150f45"/>';
+ for(i=0;i<12;i++){x=i*31+4;h=34+i*41%22;s+='<polygon points="'+x+',510 '+(x+14)+','+(510-h)+' '+(x+28)+',510" fill="#0f0b35"/>'}
+ var p='M86 426 C180 430 300 392 252 312 C210 245 40 262 94 208 C140 156 280 168 238 114';
+ s+='<path d="'+p+'" fill="none" stroke="#8fdcff" stroke-width="12" stroke-linecap="round" opacity=".22"/><path d="'+p+'" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="1 9" stroke-linecap="round"/>';
+ for(i=0;i<8;i++)s+='<circle cx="'+(30+i*43%300)+'" cy="'+(300+i*61%200)+'" r="2.2" fill="#ffe29a"><animate attributeName="opacity" values=".15;1;.15" dur="'+(2+i%3)+'s" repeatCount="indefinite"/></circle>';
+ return s+'</svg>'}
 ld();splash();
 </script></body></html>
